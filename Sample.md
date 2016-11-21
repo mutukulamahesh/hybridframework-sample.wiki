@@ -1,1 +1,19 @@
-hhh
+Prr
+----
+Src
+||
+ApplicationModules
+ObjectRepositories
+Reports
+testCases
+utility
+---------------------
+Drivers
+jars
+reports--output--HTML-Automation Results
+screenshots
+test-output
+testdata
+log4j.xml
+logfile.log
+testng.xml
