@@ -1,187 +1,110 @@
-Basic Java
-•Data Types and Variables
-•Operators
-•Decision Making
-•Arrays
-•Loops
-•Classes and Objects
-•Class Constructors
-•String Class
+1: Learn Selenium Webdriver Basics.
 
- 
+1- In this Selenium Webdriver  , you’ll get the study material to learn the basic concepts.
 
-Set Up Selenium WebDriver
-•Set Up Java
-•Set Up Eclipse
-•Set Up WebDriver Client
-•Configure Eclipse with WebDriver
-•First Test Case with FF Browser
-•Running Test on Safari Browser
-•Running Test on Chrome Browser
-•Running Test on IE Explorer 
-•Internet Explorer Driver Server 
-•Challenges with IE browser in Selenium WebDriver 
+1.1- Selenium Components for Test Automation.
+1.2- Visualize the Selenium Webdriver Architecture.
+1.3- What are the tools Selenium supports?
 
+1.3.1- What is Selenium RC?
+1.3.2- What is Selenium IDE?
+1.3.3- What is Selenium Webdriver?
+1.3.4- What is Selenium Grid?
 
-WebDriver Commands
-•Browser Commands
-•Browser Navigation Commands
-•WebElement Commands
-•FindElements Commands
-•Check Box & Radio buttons
-•Drop Down & Multiple Selects
-•WebTable Handling
- 
+1.4- What is the difference between Selenium IDE, Selenium RC, and Selenium Grid?
 
-Locators & XPath
-•Use Of Browser Inspector
-•FireBug & FirePath
-•HTML Locators
-•Element Locator for WebDriver
-•XPath Helper Plug-in for Chrome
-•Fire-IE-Selenium – Coming Soon
-•Effective XPath
+2: How to Set up a Selenium Webdriver Project.
 
- 
+2- Let’s learn how to create a basic Webdriver project in Eclipse?
 
-Selenium Tutorial – WebDriver Intermediate
+2.1- How to install Eclipse IDE?
+2.2- How to create a project in eclipse?
+2.3- How to download Jar files required for Selenium Webdriver?
+2.4- How to include Jar files in a project?
 
-Java Advance
-•Modifiers – Access Modifiers
-•Modifiers – Non Access Modifiers
-•Inheritance
-•Polymorphism
-•Exception Handling
- 
-Switches Alerts & Windows
-•Wait Commands
-•Smart Waits
-•Switch Commands
-•Handling Alerts
-•Different types of Alerts
-•Handling Multiple Windows
-•Handle Unexpected Alert – – Coming Soon
-•Expected Condition Wait – – Coming Soon
-•Handling IFrames using WebDriver
-•Interacting with elements inside IFrame
+3: Understand Selenium Locators and Master CSS/XPath.
 
-Action Class
-•Drag & Drop Actions
-•Mouse Hover Action
-•RightClick, Double Click & Tool Tip – Coming Soon
-•KeyBoard Events – Coming Soon
-•Robot Class – Keyboard Events – Coming Soon
+3- In this Selenium Webdriver  , we’ll try to teach you about Selenium locators.
 
- 
+3.1- What do you understand of XPath expression?
+3.2- What is FireBug Add-on and why is it used?
+3.3- What is FirePath Add-on and what are its usage?
+3.4- How to install FireBug and FirePath?
+3.5- How does the FireBug differ from the FirePath?
+3.6- What are Selenium locators and how many types of locators are there?
 
-Tips & Tricks
-•Headless browser testing
-•Use Of AutoIT
-•HTTP Authentication
-•How to handle Proxy in Selenium WebDriver – Coming Soon
-•Find all the Links
-•Refresh Browser in Different Ways
-•Junit Test with Selenium WebDriver
-•Capturing ScreenShot & Entire Page ScreenShot
-•Upload & Download files – Coming Soon
-•Selenium of Exceptions and handling
- 
+3.6.1- ID.
+3.6.2- Name.
+3.6.3- Link Text.
+3.6.4- Partial Link Text.
+3.6.5- Tag Name.
+3.6.6- CSS Class.
+3.6.7- CSS Selector.
+3.6.8- XPath.
 
-Selenium Tutorial – WebDriver Advance
-
-Data Driven Technique with Apache POI (EXCEL)
-•Download Apache POI
-•Add Apache POI
-•Test Case with Excel
+3.7- How to choose which Selenium locators is best for you?
+3.8- How to inspect locators using FireBug/FirePath?
+3.9- What is XPath and how many types of XPpath are there, and how to create an XPath?
 
 
-Log4j Logging and its advance Usage
-•Log4j Introduction
-•Download Log4j
-•Add Log4j Jars
-•Test Case with Log4j Logging
-•Log4j Manager
-•Loggers
-•Appenders
+3.9.1- What is absolute XPath, explain with an example?
+3.9.2- What is Relative XPath, explain with an example?
 
- TestNG Framework
-•Introduction
-•Install TestNG
-•First Test Case with TestNG
-•TestNG Test Suite
-•Annotations, Groups & DependOn
-•Test Cases Prioritizing & Sequencing
-•TestNG Reporters & Asserts
-•TestNG Parameters & Data Provider
-•TestNG DataProvider with Excel
-•Multi Browser & Parallel Testing
-•TestNG Listeners
- 
-DataBase Connections
-•Database connection- Coming Soon
-•Database Testing in Selenium using MSAccess and Oracle – Coming Soon
- 
-Tips & Tricks
-•Finding broken links in Selenium automation
-•Flash/Flex Testing
-•Custom FireFox Profile
-•Java Script & Selenium
-•Scroll Element into View
-•Selenium WebDriver Event Listener
+4: Selenium Webdriver Commands and Examples.
 
-Selenium Tutorial – Automation Framework
+4- This Selenium Webdriver   focuses on important commands and will probably help all readers.
 
-Hybrid Automation Framework
-•Automation Framework
-•Page Object Model
-•Modular Driven Framework
-•Functions Parameters
-•Constant Variables
-•Data Driven Framework
-•Log4j Logging
-•TestNG Reporting
-•User Defined Function
-•Object Repository
-•Exception Handling
-•Hybrid Automation Framework
+4.1- Selenium Webdriver Commands.
 
-Keyword Driven Framework
-•Keyword Driven Framework – Introduction
-•Steps to Set up Keyword Driven Framework
-•Identify and Implement Action Keywords
-•Set Up Data Engine – Apache POI (Excel)
-•Use of Java Reflection Class
-•Set Up Java Constant Variables
-•Object Repository
-•Test Suite Execution Engine
-•Log4j Logging
-•Exception Handling
-•Test Result Reporting
-•Data Driven Technique
-•Framework for Manual Testers
-•Project Code Base
+4.1.1- Browser Commands.
+4.1.2- Get Commands.
+4.1.3- Navigation Commands.
+4.1.4- WebElement Commands.
 
-Framework Designing Principles
-•Factory design principle in Selenium Tests
-•Object Repository using Properties file
-•Object Repository for Selenium using JSON
-•Page Object Factory
-•Hard Asserts & Soft Asserts – Coming Soon
+4.2- findElement and findElements Commands.
 
-Continuous Integration
+4.2.1- The difference between findElement and findElements methods.
+4.2.2- Learn how to access locators using findElement method?
 
-Maven
-•Maven Introduction
-•Install Maven in Eclipse IDE
-•Install Maven on Windows
-•Install Maven on Mac
-•How to Create a New Maven Project
-•How to Create a New Maven Project in Eclipse
-•Configure Selenium Continuous Integration with Maven
+4.2.3- By.id().
+4.2.4- By.name().
+4.2.5- By.className().
+4.2.6- By.tagName().
+4.2.7- By.link() and By.partialLinkText().
+4.2.8- By.cssSelector().
+4.2.9- By.xpath().
 
-Jenkins
-•Jenkins Introduction 
-•Selenium Integration with Jenkins 
+5: Learn to handle Web elements in Selenium Webdriver.
 
-Interview Questions
-•Selenium Interview Questions 
+5- We suggest that you should read and practice a lot to get most of this chapter.
+
+5.1- Operations on CheckBox and Radio Button.
+5.2- Various methods to select checkbox and radio button.
+
+5.2.1- Use ID for Selecting Checkbox/Radio button.
+5.2.2- Use IsSelected Method to Check the State of Checkbox/Radio button.
+5.2.3- Use Element Value for Selecting Checkbox/Radio button.
+5.2.4- Use CssSelector for Selecting Checkbox/Radio button.
+
+5.3- HTML form and example code for hands-on practice.
+
+6: Learn to how to use Select class in Webdriver?
+
+6- This   is rather useful while you are working on travel websites. 
+
+6.1- How to work on DropDowns and Multiple selects?
+6.2- Select Class in Selenium Webdriver.
+6.3- Different Select Methods with Html sample and Webdriver example.
+
+6.3.1- selectByVisibleText Method.
+6.3.2- selectByIndex Method.
+6.3.3- selectByValue Method.
+
+6.4- DeSelect Methods supported with Html sample and Webdriver example.
+
+6.4.1- deselectByIndex Method.
+6.4.2- deselectByValue Method.
+6.4.3- deselectByVisibleText Method.
+6.4.4- deselectAll Method.
+
+6.5- Live animated GIF to illustrate deselect/multi-select actions.
