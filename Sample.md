@@ -21,3 +21,6 @@ public class FailedTestCasses implements IRetryAnalyzer {
     }
 
 }
+
+
+ @Test(priority = 1, retryAnalyzer = FailedTestCasses.class)
