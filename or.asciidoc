@@ -1,0 +1,174 @@
+package ObjectRepositories;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.Properties;
+
+import org.openqa.selenium.By;
+
+/*
+ * s * COPYRIGHT. HSBC HOLDINGS PLC 2016. ALL RIGHTS RESERVED.
+ *
+ * This software is only to be used for the purpose for which it has been
+ * provided. No part of it is to be reproduced, disassembled, transmitted,
+ * stored in a retrieval system nor translated in any human or computer
+ * language in any way or for any other purposes whatsoever without the prior
+ * written consent of HSBC Holdings plc.
+ */
+/**
+ * ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+ *
+ * @Script Name : OR
+ * @Script Description : This Class is a Collection of all Objects required for
+ *         Aspplication
+ * @Script Author : CARM Testing Team
+ * @Testcases Covered :
+ * @CreationDate : 26-10-2016
+ * @Last Updated Date : 26-10-2016
+ * @Pre-Requisite :
+ * @Libraries : Selenium WebDriver, Java
+ * @Modification :
+ * @Description:
+ * @Remarks :
+ *          '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+ *          '''''''''
+ */
+
+
+/**
+ * <p>
+ * <b> This Class is a Collection of all Objects and Elements required for
+ * Aspplication. </b>
+ * </p>
+ */
+public class OR {
+
+
+    public static Properties propertyFile(final String propertyFile) {
+
+
+        String workingDir = System.getProperty("user.dir");
+        File file = new File(workingDir + propertyFile);
+        FileInputStream fileInput = null;
+        try {
+            fileInput = new FileInputStream(file);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        Properties prop = new Properties();
+
+        // load properties file
+        try {
+            prop.load(fileInput);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return prop;
+
+    }
+
+    public static By getLocator(final String ElementName) throws Exception {
+        // Read value using the logical name as Key
+        String locator = propertyFile(OR.Property_File).getProperty(ElementName);
+        // Split the value which contains locator type and locator value
+        String locatorType = locator.split(":")[0];
+        String locatorValue = locator.split(":")[1];
+        // Return a instance of By class based on type of locator
+        if (locatorType.toLowerCase().equals("id")) {
+            return By.id(locatorValue);
+        } else if (locatorType.toLowerCase().equals("name")) {
+            return By.name(locatorValue);
+        } else if ((locatorType.toLowerCase().equals("classname")) || (locatorType.toLowerCase().equals("class"))) {
+            return By.className(locatorValue);
+        } else if ((locatorType.toLowerCase().equals("tagname")) || (locatorType.toLowerCase().equals("tag"))) {
+            return By.className(locatorValue);
+        } else if ((locatorType.toLowerCase().equals("linktext")) || (locatorType.toLowerCase().equals("link"))) {
+            return By.linkText(locatorValue);
+        } else if (locatorType.toLowerCase().equals("partiallinktext")) {
+            return By.partialLinkText(locatorValue);
+        } else if ((locatorType.toLowerCase().equals("cssselector")) || (locatorType.toLowerCase().equals("css"))) {
+            return By.cssSelector(locatorValue);
+        } else if (locatorType.toLowerCase().equals("xpath")) {
+            return By.xpath(locatorValue);
+        } else {
+            throw new Exception("Locator type '" + locatorType + "' not defined!!");
+        }
+    }
+
+
+    // ******************************************************************************************************************************************************************************
+    // @@@@@ Common Objects @@@@@
+    // ******************************************************************************************************************************************************************************
+
+    public static final String IE = "Drivers\\IEDriverServer.exe";
+    public static final String Chrome = "Drivers\\chromedriver.exe";
+    public static final String ParentURL = "http://hkl104300.hk.hsbc/carm-di/resources/html/LandingPage.html";
+    public static final String URL = "http://hkl104300.hk.hsbc/carm-di/resources/html/LandingPage.html";
+    public static final String Path_TestData = "testData\\";
+    public static final String File_TestData = "TestData.xlsx";
+    public static final String result_TestData = "result.xlsx";
+    public static final String CustomerCreate_TestData = "CustomerCreate.xlsx";
+    public static final String Property_File = "\\ObjectPropertiesFile\\objectmap.properties";
+
+    public static final String Test_Result = "test_results.htm";
+    public static final int imp_wait = 30;
+    public static final String hsbc_logo = "logo\\hsbc.gif";
+
+    // Test Data Sheet Coloumns
+
+    public static String Sheet_Sanity = "Sheet1";
+    public static String Sheet_Customer = "Customer";
+    public static String id = "id";
+    public static String name = "name";
+    public static String xpath = "xpath";
+    public static String classname = "className";
+
+
+    // ***********************************************************************************************************************************************************
+    // @@@@@ ScreenShots Paths & Objects @@@@@
+    // *********************************************************************************************************************************************************
+
+    public static final String Path_ScreenShot = "screenshots\\";
+
+    public static String home = "Home_Tab";
+    public static String customer = "Customer_Tab";
+    public static String customer_TR = "Customer_TR";
+    public static String signin = "Sign_In";
+    public static String signout = "Sign_Out";
+    public static String reports = "Reports";
+    public static String correspondence = "Correspondence_Tab";
+    public static String creditAppln = "Credit_Application_Tab";
+    public static String system = "System_Tab";
+
+    public static String ChildWindow1 = "childwindow1";
+    public static String ChildWindow2 = "childWindow2";
+
+*********************************************************************************************************
+objectmap.properties
+
+#Application Specific
+
+URL=http://hkl104300.hk.hsbc/carm-di/resources/html/LandingPage.html
+URL_QA=https://hkl103734.hk.hsbc:31000/carm-di/resources/html/LandingPage.html
+
+IE = Drivers\\IEDriverServer.exe
+Chrome = Drivers\\chromedriver.exe
+Path_TestData = testData\\
+File_TestData = TestData.xlsx
+result_TestData = result.xlsx
+
+#Login Page Elements
+
+username = xpath:.//*[@id='userId']
+password = xpath:.//*[@id='inputPassword']
+signin = xpath:.//*[@id='btnLogin']
+signout= xpath:.//*[@id='logoffCarm']/img
+
+#Home Page Elements
+
+homepage = xpath:.//*[@id='nav-home']/a
+homepage_id = id:nav-home
+homepage_validation = xpath:html/body/div[2]/div/div/div[3]/div[1]/div/div
