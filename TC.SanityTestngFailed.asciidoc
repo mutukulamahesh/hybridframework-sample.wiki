@@ -1,0 +1,136 @@
+package testCases;
+
+public class TC_Sanity extends TestngTest {
+    @Test(priority = 1) // , retryAnalyzer = FailedTestCasses.class
+    public void Test_E2E_Sanity() throws Exception {
+
+        // ***********************************************************************************************************************************************
+        String testClassName = Utils.getClassName();
+        String methodName = Utils.getMethodName();
+        String testName = Utils.getClassName() + "@" + Utils.getMethodName();
+        Log.startTestCase(testClassName);
+
+        ReportHeader.getTestName(methodName, testClassName);
+        HtmlReporter.getTestName(methodName, testName);
+        ReportHeader.StartUp();
+        // *************************************************************************
+        // **********************************************************************
+        ExcelUtils.setExcelFile(OR.Path_TestData + testClassName + ".xlsx");
+        this.iRowCount = ExcelUtils.getRowCount("Sheet1");
+
+        for (int iTCR = 2; iTCR <= this.iRowCount; iTCR++) {
+            this.iTestCaseRow = iTCR;
+            ExcelUtils.setExcelFile(OR.Path_TestData + testClassName + ".xlsx");
+            this.bExecute = ExcelUtils.getCellData("Sheet1", "RunMode", this.iTestCaseRow);
+            this.sBrowserName = ExcelUtils.getCellData("Sheet1", "Browser", this.iTestCaseRow);
+            this.smodelName = ExcelUtils.getCellData("Sheet1", "Model", this.iTestCaseRow);
+            if (this.bExecute.equalsIgnoreCase("YES")) {
+                int iTdr = this.iTestCaseRow - 1;
+                HtmlReporter.eLog("Row_Data : " + iTdr, "Browser Name: " + this.sBrowserName, "Model Name: " + this.smodelName,
+                    "INFO", "HEADER");
+                // Getting data from testdata sheet
+
+                this.sUsername = ExcelUtils.getCellData("Sheet1", "UserName", this.iTestCaseRow);
+                this.sPassword = ExcelUtils.getCellData("Sheet1", "Password", this.iTestCaseRow);
+                this.customer_id = ExcelUtils.getCellData("Customer", "Customer_id", this.iTestCaseRow);
+
+                // Launch browser
+                System.out.println("Intiating Browser...");
+
+                this.driver = Utils.OpenBrowser(this.sBrowserName);
+                Utils.navigatePage(OR.propertyFile(OR.Property_File).getProperty("URL"));
+                new BaseClass(this.driver, testClassName);
+
+                try {
+                    Utils.takeScreenshot(this.driver, testClassName);
+                    // Utils.takeScreenshot("Image1");
+
+                    SignInOut_Action.SignIn_Execute(this.sUsername, this.sPassword);
+                    Thread.sleep(3000);
+
+                   Thread.sleep(3000);
+                    SignInOut_Action.SignOut_Execute();
+
+
+                    if (BaseClass.bResult == true) {
+
+                        ResultWrite.resultTrue(this.iTestCaseRow, methodName, this.bExecute, "ResultSanity", "Sheet1");
+
+                    } else {
+                        throw new Exception("Test Case Failed because of Verification");
+                    }
+                } catch (Exception e) {
+
+                    ResultWrite.resultFalse(this.iTestCaseRow, methodName, this.bExecute, "ResultSanity", "Sheet1");
+
+                    Utils.takeScreenshot(this.driver, testClassName);
+                    Log.error(e.getMessage());
+                    throw (e);
+                }
+
+            } else if (this.bExecute.equalsIgnoreCase("NO")) {
+
+                ResultWrite.runNo(this.iTestCaseRow, methodName, this.bExecute, "ResultSanity", "Sheet1");
+            }
+        }
+    }
+
+}
+
+*******************************************************************************************************************
+*********************************************************************************************************************
+TestngTest
+public class TestngTest {
+
+    WebDriver driver;
+    protected static String className;
+
+    protected int iTestCaseRow, iRowCount;
+    String bExecute;
+    String sUsername, sPassword, sBrowserName, smodelName, sTestDataPath, customer_id;
+
+
+    @BeforeMethod
+    public void beforeMethod() throws Exception {
+
+        DOMConfigurator.configure("log4j.xml");
+        // Log.startTestCase(BaseClass.classname);
+        System.out.println("Opening Excel Sheet");
+    }
+
+
+    @AfterMethod
+    public static void tearDown() throws InterruptedException {
+        // Thread.sleep(2000);
+        Log.endTestCaseName(BaseClass.classname);
+        System.out.println("Closing Application...");
+        System.out.println("***********************************************");
+        System.out.println("***********************************************");
+
+        // BaseClass.driver.close();
+        BaseClass.driver.quit();
+
+    }
+
+
+}
+*******************************************************************************************************************
+*******************************************************************************************************************
+public class FailedTestCasses implements IRetryAnalyzer {
+
+    int minretryCount = 0;
+    int maxretryCount = 2;
+
+    public boolean retry(final ITestResult result) {
+
+        if (this.minretryCount <= this.maxretryCount) {
+
+            System.out.println("Following test is failing====" + result.getName());
+            System.out.println("Retrying the test Count is=== " + (this.minretryCount + 1));
+            this.minretryCount++;
+            return true;
+        }
+        return false;
+    }
+
+}
