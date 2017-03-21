@@ -11,7 +11,7 @@ import ObjectRepositories.OR;
  * @Script Name : ResultWrite
  * @Script Description : This Class contains all the methods for writing the
  *         Test results in Excel Sheet .
- * @Script Author : CARM Testing Team
+ * @Script Author : 
  * @Testcases Covered :
  * @CreationDate : 26-10-2016
  * @Last Updated Date : 26-10-2016
